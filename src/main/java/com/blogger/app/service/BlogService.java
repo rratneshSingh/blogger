@@ -25,4 +25,18 @@ public class BlogService {
             return null;
         }
     }
+
+    public String deleteBlog(Long id) {
+        try {
+            boolean exist = blogRepository.existsById(id);
+            if (exist) {
+                blogRepository.deleteById(id);
+            } else {
+                return "Blog does not exists";
+            }
+            return "Successfully Deleted";
+        } catch (Exception e) {
+            return "Something went wrong";
+        }
+    }
 }

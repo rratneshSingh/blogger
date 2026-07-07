@@ -3,26 +3,29 @@ package com.blogger.app.controller;
 import com.blogger.app.entity.Blog;
 import com.blogger.app.service.BlogService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequestMapping("/blogs")
 public class BlogController {
 
     @Autowired
     BlogService blogService;
 
-    @GetMapping("/blogs")
+    @GetMapping
     private List<Blog> getAllBlogs() {
         return blogService.getAllBlogs();
     }
 
-    @PostMapping("/blogs")
+    @PostMapping
     private Blog createBlog(@RequestBody Blog blog) {
         return blogService.createBlog(blog);
+    }
+
+    @DeleteMapping("/{id}")
+    private String deleteBlog(@PathVariable Long id) {
+        return blogService.deleteBlog(id);
     }
 }
